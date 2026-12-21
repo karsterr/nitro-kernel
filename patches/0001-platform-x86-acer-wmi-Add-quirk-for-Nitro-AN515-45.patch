@@ -1,0 +1,48 @@
+--- a/drivers/platform/x86/acer-wmi.c	2026-12-21 20:51:14.180433756 +0300
++++ b/drivers/platform/x86/acer-wmi.c	2026-12-21 20:51:14.190511290 +0300
+@@ -404,6 +404,7 @@
+ 	u8 cpu_fans;
+ 	u8 gpu_fans;
+ 	u8 predator_v4;
++	u8 hwmon;
+ 	u8 pwm;
+ };
+ 
+@@ -425,6 +426,9 @@
+ 		interface->capability |= ACER_CAP_PLATFORM_PROFILE |
+ 					 ACER_CAP_HWMON;
+ 
++	if (quirks->hwmon)
++		interface->capability |= ACER_CAP_HWMON;
++
+ 	if (quirks->pwm)
+ 		interface->capability |= ACER_CAP_PWM;
+ }
+@@ -455,6 +459,11 @@
+ 	.mailled = 1,
+ };
+ 
++static struct quirk_entry quirk_acer_nitro_an515_45 = {
++	.hwmon = 1,
++	.pwm = 1,
++};
++
+ static struct quirk_entry quirk_acer_nitro_an515_58 = {
+ 	.predator_v4 = 1,
+ 	.pwm = 1,
+@@ -655,6 +664,15 @@
+ 	},
+ 	{
+ 		.callback = dmi_matched,
++		.ident = "Acer Nitro AN515-45",
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),
++			DMI_MATCH(DMI_PRODUCT_NAME, "Nitro AN515-45"),
++		},
++		.driver_data = &quirk_acer_nitro_an515_45,
++	},
++	{
++		.callback = dmi_matched,
+ 		.ident = "Acer Nitro AN515-58",
+ 		.matches = {
+ 			DMI_MATCH(DMI_SYS_VENDOR, "Acer"),

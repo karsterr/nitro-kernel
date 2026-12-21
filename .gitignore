@@ -1,0 +1,27 @@
+# Kernel source trees, tarballs, and build outputs
+src/
+out/
+*.tar.xz
+*.tar.gz
+*.rpm
+*.ko
+*.ko.xz
+*.ko.zst
+*.o
+*.cmd
+.config
+.config.old
+
+# Signing keys and certificates (never commit!)
+*.key
+*.pem
+*.der
+*.crt
+*.x509
+*.pub
+mok*
+
+# Editor / OS clutter
+*.swp
+*~
+.DS_Store
